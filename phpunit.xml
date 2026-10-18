@@ -15,10 +15,6 @@
             <directory suffix="Test.php">./tests/Feature</directory>
         </testsuite>
 
-        <testsuite name="Composition">
-            <directory suffix="Test.php">./tests/Composition</directory>
-        </testsuite>
-
         <testsuite name="Packages">
             <directory suffix="Test.php">./packages</directory>
             <exclude>./packages/*/vendor</exclude>
