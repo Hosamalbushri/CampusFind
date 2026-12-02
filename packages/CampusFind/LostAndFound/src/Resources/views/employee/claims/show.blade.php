@@ -37,19 +37,20 @@
         >
             @php
                 $itemStatusClass = match($detail['found_item']['status'] ?? '') {
+                    'draft' => 'badge-secondary',
                     'reported' => 'badge-info',
                     'in_custody' => 'badge-warning',
-                    'handover_in_progress' => 'badge-secondary',
-                    'claimed' => 'badge-success',
+                    'returned' => 'badge-success',
                     'disposed' => 'badge-danger',
                     default => 'badge-secondary',
                 };
                 $claimStatusClass = match($detail['status'] ?? '') {
                     'submitted' => 'badge-warning',
-                    'in_review', 'under_review' => 'badge-info',
+                    'under_review' => 'badge-info',
+                    'needs_information' => 'badge-warning',
                     'approved' => 'badge-success',
                     'rejected' => 'badge-danger',
-                    'revoked' => 'badge-secondary',
+                    'withdrawn' => 'badge-secondary',
                     default => 'badge-secondary',
                 };
             @endphp
@@ -219,7 +220,7 @@
                     <!-- Receive Custody button (Required before Handover if item is not yet in custody) -->
                     @if (bouncer()->hasPermission('lost_found.custody.manage'))
                         <button
-                            v-if="claim.status === 'approved' && claim.found_item.status === 'reported'"
+                            v-if="claim.status === 'approved' && ['draft', 'reported'].includes(claim.found_item.status)"
                             type="button"
                             class="secondary-button"
                             @click="$refs.receiveCustodyModal.open()"
@@ -261,7 +262,7 @@
 
                             <x-slot:content>
                                 <div class="grid gap-4">
-                                    <input type="hidden" name="to_status" value="under_review" />
+                                    <input type="hidden" name="status" value="under_review" />
 
                                     <x-admin::form.control-group>
                                         <x-admin::form.control-group.label>
@@ -270,12 +271,12 @@
 
                                         <x-admin::form.control-group.control
                                             type="textarea"
-                                            name="staff_notes"
+                                            name="notes"
                                             :label="trans('lost_found::app.employee.claims.staff_notes')"
                                             rows="3"
                                         />
 
-                                        <x-admin::form.control-group.error control-name="staff_notes" />
+                                        <x-admin::form.control-group.error control-name="notes" />
                                     </x-admin::form.control-group>
                                 </div>
                             </x-slot>
@@ -318,12 +319,12 @@
 
                                         <x-admin::form.control-group.control
                                             type="textarea"
-                                            name="staff_notes"
+                                            name="notes"
                                             :label="trans('lost_found::app.employee.claims.staff_notes')"
                                             rows="3"
                                         />
 
-                                        <x-admin::form.control-group.error control-name="staff_notes" />
+                                        <x-admin::form.control-group.error control-name="notes" />
                                     </x-admin::form.control-group>
                                 </div>
                             </x-slot>
@@ -366,13 +367,13 @@
 
                                         <x-admin::form.control-group.control
                                             type="textarea"
-                                            name="staff_notes"
+                                            name="notes"
                                             rules="required|max:1000"
                                             :label="trans('lost_found::app.employee.claims.rejection_reason')"
                                             rows="3"
                                         />
 
-                                        <x-admin::form.control-group.error control-name="staff_notes" />
+                                        <x-admin::form.control-group.error control-name="notes" />
                                     </x-admin::form.control-group>
                                 </div>
                             </x-slot>
@@ -410,36 +411,18 @@
                                 <div class="grid gap-4">
                                     <x-admin::form.control-group>
                                         <x-admin::form.control-group.label class="required">
-                                            @lang('lost_found::app.employee.claims.status')
-                                        </x-admin::form.control-group.label>
-
-                                        <x-admin::form.control-group.control
-                                            type="select"
-                                            name="to_status"
-                                            rules="required"
-                                            :label="trans('lost_found::app.employee.claims.status')"
-                                        >
-                                            <option value="submitted">@lang('lost_found::app.employee.claims.statuses.submitted')</option>
-                                            <option value="rejected">@lang('lost_found::app.employee.claims.statuses.rejected')</option>
-                                        </x-admin::form.control-group.control>
-
-                                        <x-admin::form.control-group.error control-name="to_status" />
-                                    </x-admin::form.control-group>
-
-                                    <x-admin::form.control-group>
-                                        <x-admin::form.control-group.label class="required">
                                             @lang('lost_found::app.employee.claims.revocation_reason')
                                         </x-admin::form.control-group.label>
 
                                         <x-admin::form.control-group.control
                                             type="textarea"
-                                            name="staff_notes"
+                                            name="reason"
                                             rules="required|max:1000"
                                             :label="trans('lost_found::app.employee.claims.revocation_reason')"
                                             rows="3"
                                         />
 
-                                        <x-admin::form.control-group.error control-name="staff_notes" />
+                                        <x-admin::form.control-group.error control-name="reason" />
                                     </x-admin::form.control-group>
                                 </div>
                             </x-slot>

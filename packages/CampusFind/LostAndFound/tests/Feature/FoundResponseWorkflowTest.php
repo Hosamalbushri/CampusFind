@@ -236,6 +236,68 @@ class FoundResponseWorkflowTest extends TestCase
         $this->assertSame(FoundResponseStatus::UNDER_REVIEW, $response->refresh()->status);
     }
 
+    public function test_employee_can_view_response_detail_page(): void
+    {
+        $response = $this->submit($this->finder, $this->report());
+        $reader = $this->employee(['lost_found.responses.view']);
+        $this->item($reader);
+
+        $this->actingAs($reader, 'user')
+            ->get(route('admin.lost_found.responses.show', $response->id))
+            ->assertOk()
+            ->assertSee($response->public_reference);
+
+        $this->actingAs($reader, 'user')
+            ->get(route('admin.lost_found.responses.index'))
+            ->assertOk();
+
+        $this->actingAs($reader, 'user')
+            ->getJson(route('admin.lost_found.responses.index'), ['X-Requested-With' => 'XMLHttpRequest'])
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1);
+    }
+
+    public function test_employee_can_accept_submitted_response_create_item_and_complete_owner_handover(): void
+    {
+        $report = $this->report();
+        $response = $this->submit($this->finder, $report);
+        $employee = $this->employee([
+            'lost_found.responses.view',
+            'lost_found.responses.verify',
+            'lost_found.items.create',
+            'lost_found.items.edit',
+            'lost_found.custody.manage',
+            'lost_found.claims.approve',
+            'lost_found.handover.complete',
+        ]);
+
+        $this->actingAs($employee, 'user')
+            ->postJson(route('admin.lost_found.responses.verify', $response->id), [
+                'create_found_item' => true,
+                'verification_evidence' => 'Item received at desk and verified.',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.status', FoundResponseStatus::VERIFIED->value);
+
+        $response->refresh();
+        $this->assertNotNull($response->resulting_found_item_id);
+
+        $this->actingAs($employee, 'user')
+            ->postJson(route('admin.lost_found.custody.receive', $response->resulting_found_item_id), [
+                'storage_location' => 'Main Security Shelf B',
+            ])
+            ->assertOk();
+
+        $this->actingAs($employee, 'user')
+            ->postJson(route('admin.lost_found.responses.handover', $response->id), [
+                'verification_method' => 'Student ID Card Verified',
+            ])
+            ->assertOk();
+
+        $this->assertSame(ItemStatus::RETURNED, $response->resultingFoundItem->refresh()->status);
+        $this->assertSame(ReportStatus::RESOLVED, $report->refresh()->status);
+    }
+
     public function test_private_response_image_http_endpoint_requires_response_read_permission(): void
     {
         $response = $this->submit(

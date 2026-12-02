@@ -32,6 +32,7 @@ class EmployeeHandoverController extends Controller
         }
 
         return response()->json([
+            'message' => trans('lost_found::app.employee.handover_complete'),
             'data' => [
                 'id' => $handover->getKey(),
                 'found_item_id' => $handover->found_item_id,

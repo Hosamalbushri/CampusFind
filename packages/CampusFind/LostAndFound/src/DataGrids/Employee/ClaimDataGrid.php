@@ -87,15 +87,19 @@ class ClaimDataGrid extends DataGrid
         }
     }
 
-//    public function prepareActions(): void
-//    {
-//        $this->addAction([
-//            'icon'   => 'icon-eye',
-//            'title'  => trans('lost_found::app.employee.claims.view_detail'),
-//            'method' => 'GET',
-//            'url'    => fn ($row) => route('admin.lost_found.claims.show', (int) $row->id),
-//        ]);
-//    }
+    public function prepareActions(): void
+    {
+        $actor = auth('user')->user();
+
+        if ($actor && ($actor->role?->permission_type === 'all' || $actor->hasPermission('lost_found.claims.view'))) {
+            $this->addAction([
+                'icon'   => 'icon-eye',
+                'title'  => trans('lost_found::app.employee.claims.view_detail'),
+                'method' => 'GET',
+                'url'    => fn ($row) => route('admin.lost_found.claims.show', (int) $row->id),
+            ]);
+        }
+    }
 
     protected function validatedRequest(): array
     {

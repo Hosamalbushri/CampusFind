@@ -82,6 +82,7 @@ return [
         ],
     ],
     'employee' => [
+        'handover_complete' => 'إتمام التسليم',
         'matches' => [
             'title' => 'المطابقة المساعدة', 'disclaimer' => 'الدرجات مؤشرات ترتيب مقارنة، وليست احتمالات ملكية أو إثبات تحقق.',
             'lost_report_id' => 'معرف بلاغ المفقود', 'found_item_id' => 'معرف المعثور', 'all_statuses' => 'كل الحالات', 'filter' => 'تصفية الاقتراحات',
@@ -106,6 +107,7 @@ return [
             'detail_title' => 'استجابة العثور :reference', 'found_location' => 'مكان العثور', 'dropoff_location' => 'نقطة التسليم', 'found_at' => 'وقت العثور',
             'message' => 'ملاحظة خاصة من مقدم الاستجابة', 'images' => 'الصور الداعمة الخاصة', 'image_number' => 'الصورة :number', 'none' => 'لا يوجد', 'notes' => 'ملاحظات الموظف',
             'start_review' => 'بدء المراجعة', 'verify' => 'توثيق وربط', 'reject' => 'رفض الاستجابة', 'found_item_reference' => 'مرجع سجل المعثور الموجود',
+            'select_found_item' => 'اختر سجل معثور متاحاً (أو أدخل المرجع يدوياً)', 'create_new_found_item' => 'إنشاء سجل معثور جديد تلقائياً من هذه الاستجابة وربطه', 'linked_found_item' => 'سجل المعثور المرتبط', 'found_item_not_found' => 'لم يتم العثور على سجل المعثور المحدد.', 'draft_report_warning' => 'تنبيه: بلاغ الفقدان لا يزال في حالة مسودة، يجب اعتماده وتفعيله من قائمة البلاغات قبل التوثيق والربط.',
             'verification_evidence' => 'دليل التحقق', 'rejection_reason' => 'سبب الرفض', 'review_history' => 'سجل المراجعة',
             'statuses' => ['submitted' => 'مقدمة', 'under_review' => 'قيد المراجعة', 'verified' => 'موثقة', 'rejected' => 'مرفوضة', 'cancelled' => 'ملغاة'],
         ],

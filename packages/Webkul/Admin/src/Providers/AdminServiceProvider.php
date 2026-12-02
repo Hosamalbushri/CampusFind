@@ -72,14 +72,7 @@ class AdminServiceProvider extends ServiceProvider
 
         $this->app->singleton(DashboardStatsRegistry::class);
 
-        $this->app->singleton(MegaSearch::class, function () {
-            $megaSearch = new MegaSearch;
-
-            $megaSearch->register('settings', trans('admin::app.components.layouts.header.mega-search.tabs.settings'), 'admin.settings.search', 30);
-            $megaSearch->register('configurations', trans('admin::app.components.layouts.header.mega-search.tabs.configurations'), 'admin.configuration.search', 40);
-
-            return $megaSearch;
-        });
+        $this->app->singleton(MegaSearch::class, fn () => new MegaSearch);
     }
 
     /**

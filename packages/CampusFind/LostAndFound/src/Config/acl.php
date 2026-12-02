@@ -116,7 +116,7 @@ return [
     ], [
         'key' => 'lost_found.handover.complete',
         'name' => 'lost_found::app.acl.handover_complete',
-        'route' => 'admin.lost_found.handover.complete',
+        'route' => ['admin.lost_found.handover.complete', 'admin.lost_found.responses.handover'],
         'sort' => 1,
     ], [
         'key' => 'lost_found.settings',

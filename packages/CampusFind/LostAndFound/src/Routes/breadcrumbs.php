@@ -21,6 +21,18 @@ Breadcrumbs::for('admin.lost_found.reports.index', function (BreadcrumbTrail $tr
     $trail->push(trans('lost_found::app.employee.reports.title'), route('admin.lost_found.reports.index'));
 });
 
+// Dashboard > Lost & Found Responses
+Breadcrumbs::for('admin.lost_found.responses.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard');
+    $trail->push(trans('lost_found::app.employee.responses.title'), route('admin.lost_found.responses.index'));
+});
+
+// Dashboard > Lost & Found Responses > Detail
+Breadcrumbs::for('admin.lost_found.responses.show', function (BreadcrumbTrail $trail, $responseId) {
+    $trail->parent('admin.lost_found.responses.index');
+    $trail->push('#'.$responseId, route('admin.lost_found.responses.show', $responseId));
+});
+
 Breadcrumbs::for('admin.lost_found.matches.index', function (BreadcrumbTrail $trail) {
     $trail->parent('dashboard');
     $trail->push(trans('lost_found::app.employee.matches.title'), route('admin.lost_found.matches.index'));

@@ -155,7 +155,7 @@ class LoginController extends Controller
 
         Auth::guard($guard)->logout();
 
-        $request->session()->invalidate();
+        $request->session()->regenerate(true);
         $request->session()->regenerateToken();
 
         if ($request->expectsJson()) {

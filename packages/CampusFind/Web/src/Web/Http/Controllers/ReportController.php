@@ -98,7 +98,8 @@ class ReportController extends Controller
                 'lost_at' => $validated['lost_at'] ?? null,
                 'public_description' => $validated['public_description'] ?? null,
                 'private_description' => $validated['private_description'] ?? null,
-                'status' => 'draft',
+                'status' => 'active',
+                'submitted_at' => now(),
                 'public_reference' => 'LR-'.strtoupper(Str::random(10)),
             ]);
         }

@@ -82,6 +82,7 @@ return [
         ],
     ],
     'employee' => [
+        'handover_complete' => 'Complete Handover',
         'matches' => [
             'title' => 'Assisted Matching', 'disclaimer' => 'Scores are comparative ranking indicators, not ownership probabilities or verification.',
             'lost_report_id' => 'Lost report ID', 'found_item_id' => 'Found item ID', 'all_statuses' => 'All statuses', 'filter' => 'Filter suggestions',
@@ -106,6 +107,7 @@ return [
             'detail_title' => 'Found Response :reference', 'found_location' => 'Found Location', 'dropoff_location' => 'Drop-off Desk', 'found_at' => 'Found At',
             'message' => 'Private Finder Note', 'images' => 'Private Supporting Images', 'image_number' => 'Image :number', 'none' => 'None', 'notes' => 'Staff Notes',
             'start_review' => 'Start Review', 'verify' => 'Verify and Link', 'reject' => 'Reject Response', 'found_item_reference' => 'Existing Found Item Reference',
+            'select_found_item' => 'Select an available found item (or enter reference)', 'create_new_found_item' => 'Automatically create a new found item from this response and link it', 'linked_found_item' => 'Linked Found Item', 'found_item_not_found' => 'The specified found item could not be found.', 'draft_report_warning' => 'Note: This lost report is still in draft status and must be approved before verification.',
             'verification_evidence' => 'Verification Evidence', 'rejection_reason' => 'Rejection Reason', 'review_history' => 'Review History',
             'statuses' => ['submitted' => 'Submitted', 'under_review' => 'Under Review', 'verified' => 'Verified', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled'],
         ],

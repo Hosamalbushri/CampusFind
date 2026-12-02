@@ -37,6 +37,8 @@ Route::prefix(config('app.admin_path').'/lost-found')
             ->name('admin.lost_found.responses.reject');
         Route::post('responses/{id}/verify', [EmployeeFoundResponseController::class, 'verify'])
             ->name('admin.lost_found.responses.verify');
+        Route::post('responses/{id}/handover', [EmployeeFoundResponseController::class, 'handover'])
+            ->name('admin.lost_found.responses.handover');
 
         Route::get('matches', [EmployeeMatchController::class, 'index'])
             ->name('admin.lost_found.matches.index');

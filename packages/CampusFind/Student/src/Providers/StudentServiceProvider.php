@@ -99,7 +99,7 @@ class StudentServiceProvider extends ServiceProvider
 
         app(MegaSearch::class)->register(
             'students',
-            trans('student::app.students.title'),
+            'student::app.students.title',
             'admin.students.search',
             20,
         );

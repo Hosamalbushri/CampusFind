@@ -19,6 +19,7 @@ class MegaSearch
         uasort($tabs, fn (array $left, array $right): int => $left['priority'] <=> $right['priority']);
 
         return array_map(function (array $tab): array {
+            $tab['title'] = trans($tab['title']);
             $tab['endpoint'] = route($tab['route']);
 
             unset($tab['priority']);

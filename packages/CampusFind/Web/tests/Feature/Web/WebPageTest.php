@@ -194,6 +194,28 @@ class WebPageTest extends TestCase
         $this->assertFalse(Auth::guard('student')->check());
     }
 
+    public function test_student_logout_preserves_authenticated_admin_session(): void
+    {
+        $admin = \Webkul\User\Models\User::query()->firstOrFail();
+        $student = Student::create([
+            'university_card_number' => '4410112244',
+            'password' => 'secretPass123',
+            'name' => 'Coexisting Student',
+        ]);
+
+        Auth::guard('user')->login($admin);
+        Auth::guard('student')->login($student);
+
+        $this->assertTrue(Auth::guard('user')->check());
+        $this->assertTrue(Auth::guard('student')->check());
+
+        $this->post(route('campusfind_web.web.logout'))
+            ->assertRedirect(route('campusfind_web.web.home'));
+
+        $this->assertFalse(Auth::guard('student')->check());
+        $this->assertTrue(Auth::guard('user')->check());
+    }
+
     public function test_student_dashboard_requires_authentication(): void
     {
         $response = $this->get(route('campusfind_web.web.account.dashboard'));
@@ -334,7 +356,7 @@ class WebPageTest extends TestCase
         $this->assertDatabaseHas('lost_found_reports', [
             'student_id' => $student->id,
             'title' => 'ThinkPad X1 Carbon',
-            'status' => 'draft',
+            'status' => 'active',
         ]);
 
         $dashboardResponse = $this->actingAs($student, 'student')

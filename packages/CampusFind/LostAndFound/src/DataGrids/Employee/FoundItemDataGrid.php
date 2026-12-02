@@ -131,15 +131,6 @@ class FoundItemDataGrid extends DataGrid
     {
         $actor = $this->actor();
 
-//        if ($this->can($actor, 'lost_found.matches.view')) {
-//            $this->addAction([
-//                'icon' => 'icon-search',
-//                'title' => trans('lost_found::app.employee.matches.view_for_item'),
-//                'method' => 'GET',
-//                'url' => fn ($row) => route('admin.lost_found.matches.index', ['found_item_id' => (int) $row->id]),
-//            ]);
-//        }
-
         if ($this->can($actor, 'lost_found.claims.view')) {
             $this->addAction([
                 'icon' => 'icon-eye',
@@ -148,15 +139,6 @@ class FoundItemDataGrid extends DataGrid
                 'url' => fn ($row) => route('admin.lost_found.items.claims.index', (int) $row->id),
             ]);
         }
-
-//        if ($this->can($actor, 'lost_found.items.edit')) {
-//            $this->addAction([
-//                'icon' => 'icon-tick',
-//                'title' => trans('lost_found::app.employee.items.approve'),
-//                'method' => 'POST',
-//                'url' => fn ($row) => route('admin.lost_found.items.approve', (int) $row->id),
-//            ]);
-//        }
     }
 
     protected function validatedRequest(): array

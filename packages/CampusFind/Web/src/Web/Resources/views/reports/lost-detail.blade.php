@@ -51,9 +51,7 @@
                             action-url="{{ route('campusfind_web.web.lost-reports.responses.cancel', $report->reference) }}"
                             class="mt-4"
                         >
-                            <x-web::button type="submit" variant="outline" class="w-full">
-                                @lang('campusfind_web_web::app.web.found_response.cancel_response')
-                            </x-web::button>
+                            @lang('campusfind_web_web::app.web.found_response.cancel_response')
                         </v-cancel-response-form>
                     @endif
                 @else

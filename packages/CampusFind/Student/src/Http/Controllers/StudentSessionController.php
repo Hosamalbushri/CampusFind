@@ -162,7 +162,7 @@ class StudentSessionController extends Controller
     {
         Auth::guard('student')->logout();
 
-        request()->session()->invalidate();
+        request()->session()->regenerate(true);
         request()->session()->regenerateToken();
 
         if (Route::has('campusfind_web.web.login')) {

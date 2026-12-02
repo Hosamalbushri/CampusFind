@@ -69,7 +69,7 @@ class StudentLostReportHttpTest extends TestCase
 
         $response->assertStatus(201)
             ->assertJsonPath('data.title', 'Lost Water Bottle')
-            ->assertJsonPath('data.status', ReportStatus::DRAFT->value);
+            ->assertJsonPath('data.status', ReportStatus::ACTIVE->value);
 
         $reportId = $response->json('data.id');
         $this->assertDatabaseHas('lost_found_reports', [
@@ -156,7 +156,7 @@ class StudentLostReportHttpTest extends TestCase
         $reportId = $response->json('data.id');
 
         $report = LostReport::findOrFail($reportId);
-        $this->assertEquals(ReportStatus::DRAFT, $report->status);
+        $this->assertEquals(ReportStatus::ACTIVE, $report->status);
         $this->assertNull($report->resolved_found_item_id);
         $this->assertNotEquals('FORGED-REF-123', $report->public_reference);
     }

@@ -151,32 +151,6 @@ class LostReportDataGrid extends DataGrid
 
     public function prepareActions(): void
     {
-        $actor = $this->actor();
-
-//        if ($this->can($actor, 'lost_found.matches.view')) {
-//            $this->addAction([
-//                'icon' => 'icon-search',
-//                'title' => trans('lost_found::app.employee.matches.view_for_report'),
-//                'method' => 'GET',
-//                'url' => fn ($row) => route('admin.lost_found.matches.index', ['lost_report_id' => (int) $row->id]),
-//            ]);
-//        }
-
-        if ($this->can($actor, 'lost_found.items.edit')) {
-            $this->addAction([
-                'icon' => 'icon-tick',
-                'title' => trans('lost_found::app.employee.reports.approve'),
-                'method' => 'POST',
-                'url' => fn ($row) => route('admin.lost_found.reports.approve', (int) $row->id),
-            ]);
-
-            $this->addAction([
-                'icon' => 'icon-cross',
-                'title' => trans('lost_found::app.employee.reports.reject'),
-                'method' => 'POST',
-                'url' => fn ($row) => route('admin.lost_found.reports.reject', (int) $row->id),
-            ]);
-        }
     }
 
     protected function validatedRequest(): array

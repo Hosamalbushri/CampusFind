@@ -22,7 +22,8 @@ class StudentReportApplicationService
     public function createLostReport(Student $actor, array $data): LostReport
     {
         $data['student_id'] = $actor->id;
-        $data['status'] = ReportStatus::DRAFT->value;
+        $data['status'] = ReportStatus::ACTIVE->value;
+        $data['submitted_at'] = $data['submitted_at'] ?? now();
         unset($data['resolved_found_item_id']);
 
         if (empty($data['public_reference'])) {
